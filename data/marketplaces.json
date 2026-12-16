@@ -1,0 +1,57 @@
+{
+  "_note": "Örnek oranlardır. Komisyon, kargo ve hizmet bedelleri sık değişir; güncel değerleri satıcı panelinizden girin ya da bu dosyayı güncelleyin.",
+  "trendyol": {
+    "name": "Trendyol",
+    "default_commission_rate": "18",
+    "commission_rates": {
+      "elektronik": "10",
+      "bilgisayar": "8",
+      "giyim": "21",
+      "ayakkabi": "20",
+      "kozmetik": "16",
+      "ev-yasam": "18",
+      "anne-bebek": "15",
+      "kitap": "12",
+      "spor-outdoor": "17"
+    },
+    "service_fee": "10.19",
+    "shipping": [
+      {"max_desi": "1", "cost": "62.38"},
+      {"max_desi": "2", "cost": "68.82"},
+      {"max_desi": "3", "cost": "76.64"},
+      {"max_desi": "5", "cost": "86.47"},
+      {"max_desi": "10", "cost": "119.70"},
+      {"max_desi": "15", "cost": "151.85"},
+      {"max_desi": "20", "cost": "184.20"},
+      {"max_desi": "30", "cost": "254.40"}
+    ],
+    "shipping_per_extra_desi": "8.30"
+  },
+  "hepsiburada": {
+    "name": "Hepsiburada",
+    "default_commission_rate": "17",
+    "commission_rates": {
+      "elektronik": "9",
+      "bilgisayar": "7",
+      "giyim": "20",
+      "ayakkabi": "19",
+      "kozmetik": "15",
+      "ev-yasam": "17",
+      "anne-bebek": "14",
+      "kitap": "11",
+      "spor-outdoor": "16"
+    },
+    "service_fee": "9.50",
+    "shipping": [
+      {"max_desi": "1", "cost": "58.90"},
+      {"max_desi": "2", "cost": "65.40"},
+      {"max_desi": "3", "cost": "73.10"},
+      {"max_desi": "5", "cost": "83.20"},
+      {"max_desi": "10", "cost": "115.60"},
+      {"max_desi": "15", "cost": "147.30"},
+      {"max_desi": "20", "cost": "179.80"},
+      {"max_desi": "30", "cost": "248.90"}
+    ],
+    "shipping_per_extra_desi": "8.10"
+  }
+}
