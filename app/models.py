@@ -23,8 +23,11 @@ class ProductInput(BaseModel):
     vat_rate: Decimal = Field(Decimal("20"), description="Ürünün KDV oranı: 0, 1, 10 ya da 20")
     desi: Decimal | None = Field(None, gt=0, le=500, description="Kargo desisi")
     shipping_cost: Decimal | None = Field(None, ge=0, description="Kargo ücreti (KDV dahil), desi yerine")
+    return_shipping_cost: Decimal | None = Field(None, ge=0, description="İade kargo ücreti, boşsa gidişle aynı")
+    return_rate: Decimal = Field(Decimal("0"), ge=0, lt=100, description="Beklenen iade oranı %")
     packaging_cost: Decimal = Field(Decimal("0"), ge=0, description="Ambalaj maliyeti (KDV dahil)")
     other_costs: Decimal = Field(Decimal("0"), ge=0, description="Reklam vb. birim başı diğer giderler (KDV dahil)")
+    apply_ecommerce_withholding: bool = Field(True, description="%1 e-ticaret stopajı uygulansın mı?")
     quantity: int = Field(1, ge=1, le=1_000_000, description="Adet (toplamlar için)")
 
     @field_validator("vat_rate")
@@ -56,8 +59,13 @@ class ProfitReport(BaseModel):
     lines: list[Line]
     vat_payable: Decimal = Field(description="Ödenecek KDV (negatifse devreden KDV)")
     unit_profit: Decimal = Field(description="İade hariç, satılan birim başı vergi öncesi kâr")
+    return_rate: Decimal
+    return_loss: Decimal = Field(description="İade edilen sipariş başı zarar (net)")
+    expected_profit_per_order: Decimal = Field(description="İadeler dahil sipariş başı beklenen kâr")
     margin_percent: Decimal = Field(description="Kârın KDV hariç satışa oranı")
     roi_percent: Decimal | None = Field(description="Kârın KDV hariç maliyete oranı")
+    ecommerce_withholding: Decimal
+    payout: Decimal = Field(description="Pazaryerinden sipariş başı yatacak tutar (hakediş)")
     quantity: int
     total_profit: Decimal
     is_profitable: bool
