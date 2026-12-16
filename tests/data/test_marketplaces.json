@@ -1,0 +1,25 @@
+{
+  "_note": "Testler için sabit, yuvarlak değerler.",
+  "trendyol": {
+    "name": "Trendyol",
+    "default_commission_rate": "15",
+    "commission_rates": {"elektronik": "10", "giyim": "20"},
+    "service_fee": "12",
+    "shipping": [
+      {"max_desi": "2", "cost": "60"},
+      {"max_desi": "5", "cost": "90"},
+      {"max_desi": "10", "cost": "120"}
+    ],
+    "shipping_per_extra_desi": "6"
+  },
+  "hepsiburada": {
+    "name": "Hepsiburada",
+    "default_commission_rate": "12",
+    "commission_rates": {"elektronik": "8"},
+    "service_fee": "6",
+    "shipping": [
+      {"max_desi": "5", "cost": "72"}
+    ],
+    "shipping_per_extra_desi": "12"
+  }
+}
