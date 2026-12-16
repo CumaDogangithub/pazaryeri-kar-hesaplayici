@@ -58,6 +58,26 @@
       </div>
     </form>
 
+    <section id="suggest" class="card">
+      <h2>Fiyat öner</h2>
+      <div class="suggest-row">
+        <label>Hedef
+          <select id="target-kind">
+            <option value="margin">Marj %</option>
+            <option value="profit">Kâr (TL)</option>
+          </select>
+        </label>
+        <label>Değer <input id="target-value" type="number" step="0.01" value="20"></label>
+        <label>Yuvarlama
+          <select id="rounding">
+            <option value="kurus">Kuruş</option>
+            <option value="99">,99 ile bitsin</option>
+          </select>
+        </label>
+        <button type="button" id="suggest-btn">Öner</button>
+      </div>
+      <p id="suggest-result" class="muted"></p>
+    </section>
 
     <section id="result" class="card hidden" aria-live="polite"></section>
     <p id="error" class="error hidden" role="alert"></p>
@@ -68,5 +88,6 @@
   </footer>
 
   <script src="/static/app.js"></script>
+  <script src="/static/suggest.js"></script>
 </body>
 </html>
