@@ -69,3 +69,21 @@ class ProfitReport(BaseModel):
     quantity: int
     total_profit: Decimal
     is_profitable: bool
+
+
+class PriceSuggestionRequest(BaseModel):
+    product: ProductInput
+    target_margin_percent: Decimal | None = Field(None, gt=-100, lt=100)
+    target_profit: Decimal | None = None
+    rounding: Literal["kurus", "99"] = "kurus"
+
+    @model_validator(mode="after")
+    def _one_target(self) -> "PriceSuggestionRequest":
+        if (self.target_margin_percent is None) == (self.target_profit is None):
+            raise ValueError("target_margin_percent ya da target_profit'ten yalnızca biri verilmeli")
+        return self
+
+
+class PriceSuggestion(BaseModel):
+    suggested_price: Decimal
+    report: ProfitReport
