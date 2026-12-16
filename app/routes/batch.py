@@ -1,5 +1,7 @@
 from fastapi import APIRouter
+from fastapi.responses import Response
 
+from ..csv_export import reports_to_csv
 from ..marketplaces import default_marketplaces, get_marketplace
 from ..models import BatchRequest, BatchResponse, CompareRequest, CompareResponse
 from ..money import ZERO
@@ -18,6 +20,17 @@ def calculate_batch(request: BatchRequest) -> BatchResponse:
         total_profit=sum((r.total_profit for r in reports), ZERO),
         profitable_count=profitable,
         unprofitable_count=len(reports) - profitable,
+    )
+
+
+@router.post("/calculate/batch.csv")
+def calculate_batch_csv(request: BatchRequest) -> Response:
+    """Toplu hesaplamayı CSV olarak indirir (noktalı virgül ayraçlı, Excel uyumlu)."""
+    reports = [build_report(p) for p in request.products]
+    return Response(
+        content=reports_to_csv(reports),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="kar-raporu.csv"'},
     )
 
 
