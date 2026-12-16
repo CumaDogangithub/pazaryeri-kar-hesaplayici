@@ -37,6 +37,21 @@ class MarketplaceConfig:
             return self.default_commission_rate
         return self.commission_rates.get(category.strip().lower(), self.default_commission_rate)
 
+    def shipping_cost(self, desi: Decimal) -> Decimal:
+        """Desi'ye göre KDV dahil kargo ücreti.
+
+        Tablodaki en büyük kademeyi aşan her desi için ``shipping_per_extra_desi`` eklenir.
+        """
+        if desi <= 0:
+            raise ValueError("Desi pozitif olmalı")
+        if not self.shipping:
+            raise ValueError(f"{self.name} için kargo tablosu tanımlı değil")
+        for tier in self.shipping:
+            if desi <= tier.max_desi:
+                return tier.cost
+        last = self.shipping[-1]
+        extra = (desi - last.max_desi).to_integral_value(rounding="ROUND_CEILING")
+        return last.cost + extra * self.shipping_per_extra_desi
 
     def to_dict(self) -> dict:
         return {
