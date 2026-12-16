@@ -1,0 +1,63 @@
+"""API giriş/çıkış şemaları."""
+
+from __future__ import annotations
+
+from decimal import Decimal
+from typing import Literal
+
+from pydantic import BaseModel, Field, field_validator, model_validator
+
+from .money import VALID_VAT_RATES
+
+
+class ProductInput(BaseModel):
+    """Tek bir ürünün satış senaryosu. Tüm tutarlar TL'dir."""
+
+    name: str | None = Field(None, max_length=200, description="Ürün adı (isteğe bağlı)")
+    marketplace: str = Field("trendyol", description="trendyol ya da hepsiburada")
+    category: str | None = Field(None, description="Komisyon oranı için kategori anahtarı")
+    commission_rate: Decimal | None = Field(None, ge=0, lt=100, description="Komisyon %, verilirse kategoriyi ezer")
+    sale_price: Decimal = Field(gt=0, description="Satış fiyatı (KDV dahil)")
+    product_cost: Decimal = Field(ge=0, description="Ürün alış maliyeti")
+    cost_includes_vat: bool = Field(True, description="Alış maliyeti KDV dahil mi?")
+    vat_rate: Decimal = Field(Decimal("20"), description="Ürünün KDV oranı: 0, 1, 10 ya da 20")
+    desi: Decimal | None = Field(None, gt=0, le=500, description="Kargo desisi")
+    shipping_cost: Decimal | None = Field(None, ge=0, description="Kargo ücreti (KDV dahil), desi yerine")
+    packaging_cost: Decimal = Field(Decimal("0"), ge=0, description="Ambalaj maliyeti (KDV dahil)")
+    other_costs: Decimal = Field(Decimal("0"), ge=0, description="Reklam vb. birim başı diğer giderler (KDV dahil)")
+    quantity: int = Field(1, ge=1, le=1_000_000, description="Adet (toplamlar için)")
+
+    @field_validator("vat_rate")
+    @classmethod
+    def _valid_vat(cls, value: Decimal) -> Decimal:
+        if value not in VALID_VAT_RATES:
+            raise ValueError("KDV oranı 0, 1, 10 ya da 20 olmalı")
+        return value
+
+    @model_validator(mode="after")
+    def _shipping_given(self) -> "ProductInput":
+        if self.desi is None and self.shipping_cost is None:
+            raise ValueError("Kargo için desi ya da shipping_cost verilmeli")
+        return self
+
+
+class Line(BaseModel):
+    label: str
+    gross: Decimal
+    net: Decimal
+    vat: Decimal
+
+
+class ProfitReport(BaseModel):
+    name: str | None
+    marketplace: str
+    commission_rate: Decimal
+    sale_price: Decimal
+    lines: list[Line]
+    vat_payable: Decimal = Field(description="Ödenecek KDV (negatifse devreden KDV)")
+    unit_profit: Decimal = Field(description="İade hariç, satılan birim başı vergi öncesi kâr")
+    margin_percent: Decimal = Field(description="Kârın KDV hariç satışa oranı")
+    roi_percent: Decimal | None = Field(description="Kârın KDV hariç maliyete oranı")
+    quantity: int
+    total_profit: Decimal
+    is_profitable: bool
