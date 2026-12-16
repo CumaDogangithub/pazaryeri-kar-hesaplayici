@@ -87,3 +87,24 @@ class PriceSuggestionRequest(BaseModel):
 class PriceSuggestion(BaseModel):
     suggested_price: Decimal
     report: ProfitReport
+
+
+class BatchRequest(BaseModel):
+    products: list[ProductInput] = Field(min_length=1, max_length=1000)
+
+
+class BatchResponse(BaseModel):
+    reports: list[ProfitReport]
+    total_profit: Decimal
+    profitable_count: int
+    unprofitable_count: int
+
+
+class CompareRequest(BaseModel):
+    product: ProductInput
+    marketplaces: list[str] | None = None
+
+
+class CompareResponse(BaseModel):
+    reports: list[ProfitReport]
+    best_marketplace: str

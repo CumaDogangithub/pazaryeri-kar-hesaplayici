@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 
 from . import __version__
 from .marketplaces import UnknownMarketplaceError
-from .routes import calculate
+from .routes import batch, calculate, catalog, pricing
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 
@@ -21,6 +21,9 @@ app = FastAPI(
 )
 
 app.include_router(calculate.router)
+app.include_router(catalog.router)
+app.include_router(batch.router)
+app.include_router(pricing.router)
 
 
 @app.exception_handler(UnknownMarketplaceError)
