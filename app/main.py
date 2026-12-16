@@ -39,3 +39,11 @@ async def _value_error(request: Request, exc: ValueError) -> JSONResponse:
 @app.get("/health", tags=["sistem"])
 def health() -> dict:
     return {"status": "ok", "version": __version__}
+
+
+app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+
+
+@app.get("/", include_in_schema=False)
+def index() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")

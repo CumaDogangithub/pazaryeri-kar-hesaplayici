@@ -79,3 +79,10 @@ def test_unreachable_target_is_422(client, base_product):
         json={"product": {**base_product, "commission_rate": "90"}, "target_margin_percent": "20"},
     )
     assert response.status_code == 422
+
+
+def test_ui_is_served(client):
+    response = client.get("/")
+    assert response.status_code == 200
+    assert "Pazaryeri Kâr Hesaplayıcı" in response.text
+    assert client.get("/static/app.js").status_code == 200

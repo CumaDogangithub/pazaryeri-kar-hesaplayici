@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pazaryeri Kâr Hesaplayıcı</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pazaryeri Kâr Hesaplayıcı</h1>
+    <p>Trendyol ve Hepsiburada için komisyon, kargo, KDV ve iade dahil net kâr.</p>
+  </header>
+
+  <main>
+    <form id="product-form" autocomplete="off">
+      <fieldset>
+        <legend>Ürün</legend>
+        <label>Ürün adı <input name="name" placeholder="ör. Bluetooth kulaklık"></label>
+        <label>Pazaryeri
+          <select name="marketplace" id="marketplace"></select>
+        </label>
+        <label>Kategori
+          <select name="category" id="category"><option value="">Varsayılan</option></select>
+        </label>
+        <label>Komisyon % (boşsa kategoriden)<input name="commission_rate" type="number" step="0.01" min="0"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fiyat ve maliyet</legend>
+        <label>Satış fiyatı (KDV dahil) <input name="sale_price" type="number" step="0.01" min="0.01" required value="799.90"></label>
+        <label>Alış maliyeti <input name="product_cost" type="number" step="0.01" min="0" required value="350"></label>
+        <label class="inline"><input name="cost_includes_vat" type="checkbox" checked> Maliyet KDV dahil</label>
+        <label>KDV oranı
+          <select name="vat_rate">
+            <option value="20" selected>%20</option>
+            <option value="10">%10</option>
+            <option value="1">%1</option>
+            <option value="0">%0</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Kargo ve giderler</legend>
+        <label>Desi <input name="desi" type="number" step="0.1" min="0.1" value="2"></label>
+        <label>Kargo ücreti (boşsa desiden) <input name="shipping_cost" type="number" step="0.01" min="0"></label>
+        <label>Ambalaj <input name="packaging_cost" type="number" step="0.01" min="0" value="0"></label>
+        <label>Diğer giderler / birim <input name="other_costs" type="number" step="0.01" min="0" value="0"></label>
+        <label>İade oranı % <input name="return_rate" type="number" step="0.1" min="0" max="99" value="5"></label>
+        <label class="inline"><input name="apply_ecommerce_withholding" type="checkbox" checked> %1 e-ticaret stopajı</label>
+        <label>Adet <input name="quantity" type="number" min="1" step="1" value="1"></label>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Hesapla</button>
+        <button type="button" id="compare-btn" class="secondary">Pazaryerlerini karşılaştır</button>
+      </div>
+    </form>
+
+
+    <section id="result" class="card hidden" aria-live="polite"></section>
+    <p id="error" class="error hidden" role="alert"></p>
+  </main>
+
+  <footer>
+    <p class="muted">Oranlar örnektir; güncel komisyon ve kargo ücretlerini satıcı panelinizden kontrol edin. API belgeleri: <a href="/docs">/docs</a></p>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
